@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>子萱</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    font-family:"Microsoft YaHei",sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    width:380px;
+    background:white;
+    border-radius:30px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(255,105,180,0.25);
+    position:relative;
+}
+
+.photo{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:25px;
+    border:5px solid #ffe0ec;
+}
+
+h1{
+    color:#ff4f8b;
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    border:none;
+    padding:14px 28px;
+    border-radius:999px;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.love{background:#ff6fa5;color:white;}
+.hate{background:#f2f2f2;color:#666;}
+.back{background:#ffd6e7;color:#ff4f8b;margin-top:20px;}
+
+.hidden{display:none;}
+
+.result-text{
+    margin-top:20px;
+    font-size:28px;
+    color:#ff4f8b;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <img src="./cover.jpg" class="photo" id="photo">
+
+    <h1 id="title">你喜欢子萱吗？</h1>
+
+    <div class="buttons" id="choiceButtons">
+        <button class="love" onclick="love()">喜欢</button>
+        <button class="hate" onclick="hate()">不喜欢</button>
+    </div>
+
+    <div class="result-text" id="result"></div>
+
+    <button class="back hidden" id="backBtn" onclick="goHome()">返回主页</button>
+
+</div>
+
+<script>
+
+function love(){
+    console.log("love clicked");
+
+    document.getElementById("photo").src = "./love.jpg";
+    document.getElementById("title").innerText = "嘿嘿~";
+    document.getElementById("result").innerText = "子萱也喜欢你 ❤️";
+
+    document.getElementById("choiceButtons").style.display = "none";
+    document.getElementById("backBtn").classList.remove("hidden");
+}
+
+function hate(){
+    console.log("hate clicked");
+
+    document.getElementById("photo").src = "./angry.jpg";
+    document.getElementById("title").innerText = "哼！";
+    document.getElementById("result").innerText = "讨厌么 😡";
+
+    document.getElementById("choiceButtons").style.display = "none";
+    document.getElementById("backBtn").classList.remove("hidden");
+}
+
+function goHome(){
+    document.getElementById("photo").src = "./cover.jpg";
+    document.getElementById("title").innerText = "你喜欢子萱吗？";
+    document.getElementById("result").innerText = "";
+
+    document.getElementById("choiceButtons").style.display = "flex";
+    document.getElementById("backBtn").classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
